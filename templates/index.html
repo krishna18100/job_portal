@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Applications · Tracker{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h1 class="h4 mb-0">Job Applications</h1>
+  <a href="{{ url_for('add') }}" class="btn btn-primary">Add Application</a>
+</div>
+
+<form class="row g-2 mb-3" method="get">
+  <div class="col-sm-4 col-md-3">
+    <label class="form-label small text-secondary">Filter by</label>
+    <select class="form-select" name="filter_by">
+      <option value="company" {{ 'selected' if filter_by=='company' else '' }}>Company</option>
+      <option value="email" {{ 'selected' if filter_by=='email' else '' }}>Email used</option>
+    </select>
+  </div>
+  <div class="col-sm-8 col-md-5">
+    <label class="form-label small text-secondary">Value</label>
+    <input class="form-control" name="filter_value" placeholder="Type to filter…" value="{{ filter_value }}">
+  </div>
+  <div class="col-sm-4 col-md-2">
+    <label class="form-label small text-secondary">Sort by</label>
+    <select class="form-select" name="sort_by">
+      <option value="job_title" {{ 'selected' if sort_by=='job_title' else '' }}>Job Title</option>
+      <option value="company" {{ 'selected' if sort_by=='company' else '' }}>Company</option>
+    </select>
+  </div>
+  <div class="col-sm-4 col-md-2">
+    <label class="form-label small text-secondary">Order</label>
+    <select class="form-select" name="sort_order">
+      <option value="asc" {{ 'selected' if sort_order=='asc' else '' }}>Asc</option>
+      <option value="desc" {{ 'selected' if sort_order=='desc' else '' }}>Desc</option>
+    </select>
+  </div>
+  <div class="col-sm-4 col-md-12 d-flex gap-2">
+    <button class="btn btn-outline-secondary">Apply</button>
+    <a class="btn btn-link" href="{{ url_for('index') }}">Reset</a>
+  </div>
+</form>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Job Title</th>
+          <th>Company</th>
+          <th>Email Used</th>
+          <th>Link</th>
+          <th>Resume</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for app in applications %}
+        <tr>
+          <td class="fw-medium">{{ app.job_title }}</td>
+          <td>{{ app.company or '—' }}</td>
+          <td>{{ app.email_used or '—' }}</td>
+          <td>
+            {% if app.job_link %}
+              <a href="{{ app.job_link }}" target="_blank" class="link-primary">Open</a>
+            {% else %}—{% endif %}
+          </td>
+          <td>
+            {% if app.resume_file %}
+              <a href="{{ url_for('download_file', filename=app.resume_file) }}">Download</a>
+            {% else %}—{% endif %}
+          </td>
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('edit', id=app.id) }}">Edit</a>
+            <a class="btn btn-sm btn-outline-danger" href="{{ url_for('delete', id=app.id) }}"
+               onclick="return confirm('Delete this application?')">Delete</a>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6" class="text-center text-secondary py-4">No applications yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

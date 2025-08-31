@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.name }} · Tracker{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h1 class="h4 mb-0">{{ topic.name }}</h1>
+  <a href="{{ url_for('add_subtopic', topic_id=topic.id) }}" class="btn btn-primary">Add Subtopic</a>
+</div>
+
+<div class="list-group shadow-sm">
+  {% for s in topic.subtopics %}
+  <div class="list-group-item d-flex align-items-start justify-content-between">
+    <div class="me-3">
+      <div class="fw-medium">{{ s.name }}</div>
+      <div class="small text-secondary">{{ s.description or '' }}</div>
+    </div>
+    <div class="btn-group">
+      <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('edit_subtopic', id=s.id) }}">Edit</a>
+      <a class="btn btn-sm btn-outline-danger" href="{{ url_for('delete_subtopic', id=s.id) }}"
+         onclick="return confirm('Delete this subtopic?')">Delete</a>
+    </div>
+  </div>
+  {% else %}
+  <div class="list-group-item text-secondary text-center py-4">No subtopics yet.</div>
+  {% endfor %}
+</div>
+{% endblock %}

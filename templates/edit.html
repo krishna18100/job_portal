@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Edit Application · Tracker{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Edit Application</h1>
+<form method="post" enctype="multipart/form-data" class="card p-4 shadow-sm" novalidate>
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">Job Title</label>
+      <input name="job_title" class="form-control" value="{{ application.job_title }}" required>
+    </div>
+    <div class="col-12">
+      <label class="form-label">Description</label>
+      <textarea name="description" class="form-control" rows="4">{{ application.description }}</textarea>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Job Link</label>
+      <input name="job_link" type="url" class="form-control" value="{{ application.job_link }}">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Company</label>
+      <input name="company" class="form-control" value="{{ application.company }}">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Email Used</label>
+      <input name="email_used" type="email" class="form-control" value="{{ application.email_used }}">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Replace Resume</label>
+      <input name="resume" type="file" class="form-control">
+      {% if application.resume_file %}
+        <div class="form-text">Current: <a href="{{ url_for('download_file', filename=application.resume_file) }}">Download</a></div>
+      {% endif %}
+    </div>
+    <div class="col-12 d-flex gap-2">
+      <button class="btn btn-primary">Update</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Cancel</a>
+    </div>
+  </div>
+</form>
+{% endblock %}

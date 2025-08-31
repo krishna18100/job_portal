@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Learning · Tracker{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h1 class="h4 mb-0">Learning Topics</h1>
+  <a href="{{ url_for('add_topic') }}" class="btn btn-primary">Add Topic</a>
+</div>
+
+<div class="row g-3">
+  {% for t in topics %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body d-flex flex-column">
+        <h2 class="h5">{{ t.name }}</h2>
+        <div class="mt-auto d-flex gap-2">
+          <a class="btn btn-sm btn-outline-primary" href="{{ url_for('topic', id=t.id) }}">Open</a>
+          <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('edit_topic', id=t.id) }}">Rename</a>
+          <a class="btn btn-sm btn-outline-danger" href="{{ url_for('delete_topic', id=t.id) }}" onclick="return confirm('Delete this topic?')">Delete</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="col-12">
+    <div class="text-center text-secondary py-4">No topics yet.</div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
